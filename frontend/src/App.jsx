@@ -110,7 +110,6 @@ export default function App() {
     setLoadingProtected(true);
     const headers = {
       Authorization: `Bearer ${auth.token}`,
-      "Content-Type": "application/json",
     };
 
     try {
@@ -245,7 +244,6 @@ export default function App() {
           method: "POST",
           headers: {
             Authorization: `Bearer ${auth.token}`,
-            "Content-Type": "application/json",
           },
         });
       } catch (err) {
@@ -323,7 +321,6 @@ export default function App() {
         method: "POST",
         headers: {
           Authorization: `Bearer ${auth.token}`,
-          "Content-Type": "application/json",
         },
       });
 
