@@ -406,7 +406,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-[#2C3E35] flex flex-col font-sans overflow-x-hidden">
-      {/* Toast Notification (Responsif di Mobile & Desktop) */}
+      {/* Toast Notification */}
       {toast && (
         <div
           className={`fixed inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 sm:max-w-sm px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all ${
@@ -422,12 +422,13 @@ export default function App() {
         </div>
       )}
 
-      {/* Header / Navbar (2 Baris di Mobile, 1 Baris di Desktop) */}
+      {/* Header / Navbar */}
       <header className="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#E2DFD7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-          {/* Baris Atas: Logo + Tombol Auth */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
+          {/* Baris Atas Mobile / Melebur di Desktop */}
+          <div className="flex items-center justify-between gap-2 md:contents">
+            {/* 1. Logo (Kiri) */}
+            <div className="flex items-center gap-2.5 min-w-0 md:order-1">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#3A5A40] text-white flex items-center justify-center font-bold text-base sm:text-lg shrink-0">
                 S
               </div>
@@ -441,7 +442,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Auth Controls (Mobile & Desktop) */}
+            {/* 3. Auth Controls (Kanan) */}
             <div className="flex items-center gap-2 shrink-0 md:order-3">
               {auth ? (
                 <>
@@ -474,7 +475,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Baris Bawah di Mobile / Tengah di Desktop: Navigation Tabs */}
+          {/* 2. Navigation Tabs (Tengah di Desktop, Baris Bawah di Mobile) */}
           <nav className="grid grid-cols-3 md:flex items-center gap-1 bg-[#EFECE4] p-1 rounded-xl md:order-2">
             <button
               onClick={() => setActiveTab("explore")}
@@ -548,8 +549,8 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Category Pills (Scroll horizontal di mobile, wrap di desktop) */}
-              <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0 no-scrollbar">
+              {/* Category Pills */}
+              <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -584,7 +585,6 @@ export default function App() {
                       onClick={() => setSelectedBook(book)}
                       className="bg-white rounded-2xl border border-[#E2DFD7] overflow-hidden hover:shadow-md transition flex flex-row sm:flex-col cursor-pointer group"
                     >
-                      {/* Thumbnail: di mobile kotak samping kiri, di tablet/desktop banner atas */}
                       <div className="w-28 sm:w-full h-auto sm:h-44 bg-[#E8EFEA] relative overflow-hidden flex items-center justify-center shrink-0">
                         {book.cover_url ? (
                           <img
@@ -901,7 +901,7 @@ export default function App() {
                   </div>
                 ) : (
                   <>
-                    {/* Tampilan Kartu Khusus Mobile (Tanpa Horizontal Scroll) */}
+                    {/* Tampilan Kartu Khusus Mobile */}
                     <div className="space-y-3 md:hidden">
                       {loanReports.map((row) => (
                         <div
